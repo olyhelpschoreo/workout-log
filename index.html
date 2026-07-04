@@ -16,6 +16,8 @@
     --green-soft: #e9f7f0;
     --amber: #f6a94a;
     --amber-soft: #fdf3e4;
+    --purple: #8b5cf6;
+    --purple-soft: #f1ebfe;
     --radius: 20px;
   }
   * { box-sizing: border-box; }
@@ -52,6 +54,39 @@
     white-space: nowrap;
   }
 
+  /* ---------- mode switch ---------- */
+  .switch-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 26px;
+  }
+  .switch {
+    display: inline-flex;
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 6px 24px rgba(30, 37, 50, .08);
+    gap: 4px;
+  }
+  .switch button {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 12px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .switch button.active {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(79, 124, 255, .35);
+  }
+  .switch button .sub { display: block; font-size: 11px; font-weight: 600; opacity: .75; }
+
   /* ---------- cards ---------- */
   .card {
     background: var(--card);
@@ -80,6 +115,17 @@
   .badge.blue { background: var(--blue-soft); }
   .badge.green { background: var(--green-soft); }
   .badge.amber { background: var(--amber-soft); }
+  .badge.purple { background: var(--purple-soft); }
+
+  .part-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--purple);
+    margin: 24px 4px 10px;
+    text-transform: uppercase;
+  }
+  .part-label:first-of-type { margin-top: 0; }
 
   /* ---------- exercise rows ---------- */
   .move {
@@ -102,6 +148,7 @@
     font-size: 17px;
     display: flex; align-items: center; justify-content: center;
   }
+  #circuit-long .move .num { background: var(--purple); }
   .move .info { flex: 1; }
   .move .name { font-weight: 700; font-size: 16px; margin: 0 0 3px; }
   .move .cue { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
@@ -115,6 +162,7 @@
     padding: 8px 16px;
     white-space: nowrap;
   }
+  #circuit-long .move .reps { background: var(--purple-soft); color: var(--purple); }
 
   /* ---------- tracker ---------- */
   .tracker { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
@@ -212,14 +260,18 @@
     letter-spacing: .5px;
   }
 
+  .hidden { display: none; }
+
   @media (max-width: 620px) {
     .hero { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
     .card { padding: 24px 20px; }
     .move { flex-wrap: wrap; }
+    .switch button { padding: 10px 18px; }
   }
   @media print {
     body { background: #fff; padding: 12px; }
     .card, .hero { box-shadow: none; }
+    .switch-wrap { display: none; }
   }
 </style>
 </head>
@@ -229,12 +281,20 @@
   <div class="hero">
     <div>
       <h1>My Workout Plan</h1>
-      <p>No equipment needed &middot; 3 times a week &middot; about 20 minutes</p>
+      <p id="hero-sub">No equipment needed &middot; 3 times a week &middot; about 20 minutes</p>
     </div>
     <div class="pill">💪 Bodyweight Circuit</div>
   </div>
 
-  <div class="card">
+  <div class="switch-wrap">
+    <div class="switch">
+      <button id="btn-regular" class="active">Regular<span class="sub">~20 min</span></button>
+      <button id="btn-long">Long<span class="sub">~40 min</span></button>
+    </div>
+  </div>
+
+  <!-- ============ REGULAR ============ -->
+  <div class="card" id="circuit-regular">
     <h2><span class="badge blue">🔁</span> The Circuit</h2>
     <p class="hint">Go through all 5 moves, rest 1–2 minutes, then repeat. Do 3 rounds total.</p>
 
@@ -280,9 +340,117 @@
     </div>
   </div>
 
+  <!-- ============ LONG ============ -->
+  <div class="card hidden" id="circuit-long">
+    <h2><span class="badge purple">🔥</span> The Long Circuit</h2>
+    <p class="hint">Three parts: warm-up, then the main circuit 3 times through, then a finisher. Rest 1–2 minutes between rounds.</p>
+
+    <p class="part-label">Part 1 · Warm-up (once)</p>
+    <div class="move">
+      <div class="num">1</div>
+      <div class="info">
+        <p class="name">Jumping Jacks</p>
+        <p class="cue">Get the blood moving. Steady pace, arms all the way up.</p>
+      </div>
+      <div class="reps">30 sec</div>
+    </div>
+    <div class="move">
+      <div class="num">2</div>
+      <div class="info">
+        <p class="name">Arm Circles + High Knees</p>
+        <p class="cue">15 sec small arm circles each way, then 30 sec of high knees.</p>
+      </div>
+      <div class="reps">1 min</div>
+    </div>
+
+    <p class="part-label">Part 2 · Main circuit (3 rounds)</p>
+    <div class="move">
+      <div class="num">3</div>
+      <div class="info">
+        <p class="name">Push-ups</p>
+        <p class="cue">Body straight like a plank, chest almost touches the floor.</p>
+      </div>
+      <div class="reps">12 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">4</div>
+      <div class="info">
+        <p class="name">Squats</p>
+        <p class="cue">Chest up, heels down. Sit back like there's a chair behind you.</p>
+      </div>
+      <div class="reps">20 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">5</div>
+      <div class="info">
+        <p class="name">Pike Push-ups</p>
+        <p class="cue">Butt high in the air, hands on the floor, bend your elbows. Builds shoulders.</p>
+      </div>
+      <div class="reps">8 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">6</div>
+      <div class="info">
+        <p class="name">Lunges</p>
+        <p class="cue">Big step forward, back knee toward the floor. Stay tall.</p>
+      </div>
+      <div class="reps">12 per leg</div>
+    </div>
+    <div class="move">
+      <div class="num">7</div>
+      <div class="info">
+        <p class="name">Glute Bridges</p>
+        <p class="cue">On your back, feet flat, push hips up high and squeeze at the top.</p>
+      </div>
+      <div class="reps">15 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">8</div>
+      <div class="info">
+        <p class="name">Mountain Climbers</p>
+        <p class="cue">Plank position, run your knees to your chest. Fast but controlled.</p>
+      </div>
+      <div class="reps">30 sec</div>
+    </div>
+    <div class="move">
+      <div class="num">9</div>
+      <div class="info">
+        <p class="name">Plank</p>
+        <p class="cue">Elbows under shoulders, squeeze your belly. No sagging hips!</p>
+      </div>
+      <div class="reps">45 sec</div>
+    </div>
+    <div class="move">
+      <div class="num">10</div>
+      <div class="info">
+        <p class="name">Jump Squats</p>
+        <p class="cue">Squat down, explode up. Land soft and quiet like a ninja.</p>
+      </div>
+      <div class="reps">12 reps</div>
+    </div>
+
+    <p class="part-label">Part 3 · Finisher (once, if you have gas left)</p>
+    <div class="move">
+      <div class="num">11</div>
+      <div class="info">
+        <p class="name">Wall Sit</p>
+        <p class="cue">Back flat on the wall, knees at 90°. Hold on when your legs start shaking — that's the good part.</p>
+      </div>
+      <div class="reps">45 sec</div>
+    </div>
+    <div class="move">
+      <div class="num">12</div>
+      <div class="info">
+        <p class="name">Burpees</p>
+        <p class="cue">Squat, kick back to plank, jump feet in, jump up. Last push — empty the tank.</p>
+      </div>
+      <div class="reps">5 reps</div>
+    </div>
+  </div>
+
   <div class="card">
     <h2><span class="badge green">✅</span> Weekly Tracker</h2>
-    <p class="hint">Tick a box every day you finish the circuit. Your ticks save automatically.</p>
+    <p class="hint">Tick a box every day you finish a circuit — either one counts. Your ticks save automatically.</p>
     <table class="tracker" id="tracker">
       <tr><th>Week</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th></tr>
     </table>
@@ -296,6 +464,7 @@
     <div class="rule"><div class="icon">😴</div><span class="text"><b>Rest days count.</b> Muscles grow while you rest, not while you work.</span></div>
     <div class="rule"><div class="icon">🚦</div><span class="text"><b>Soreness is OK, sharp pain is not.</b> Stop if something actually hurts.</span></div>
     <div class="rule"><div class="icon">🐢</div><span class="text"><b>Too easy?</b> Add reps or go slower — 3 seconds down. Don't rush.</span></div>
+    <div class="rule"><div class="icon">📈</div><span class="text"><b>Earn the Long circuit.</b> When Regular feels easy for 2 weeks straight, switch to Long.</span></div>
   </div>
 
   <footer>
@@ -306,7 +475,30 @@
 </div>
 
 <script>
-  // build 4 tracker rows of 7 checkboxes; ticks persist via localStorage
+  // ----- mode switch (Regular / Long), remembered per device -----
+  const MODE_STORE = 'workout-log-mode';
+  const btnRegular = document.getElementById('btn-regular');
+  const btnLong = document.getElementById('btn-long');
+  const cardRegular = document.getElementById('circuit-regular');
+  const cardLong = document.getElementById('circuit-long');
+  const heroSub = document.getElementById('hero-sub');
+
+  function setMode(mode) {
+    const long = mode === 'long';
+    btnRegular.classList.toggle('active', !long);
+    btnLong.classList.toggle('active', long);
+    cardRegular.classList.toggle('hidden', long);
+    cardLong.classList.toggle('hidden', !long);
+    heroSub.textContent = long
+      ? 'No equipment needed · 3 times a week · about 40 minutes'
+      : 'No equipment needed · 3 times a week · about 20 minutes';
+    localStorage.setItem(MODE_STORE, mode);
+  }
+  btnRegular.addEventListener('click', () => setMode('regular'));
+  btnLong.addEventListener('click', () => setMode('long'));
+  setMode(localStorage.getItem(MODE_STORE) === 'long' ? 'long' : 'regular');
+
+  // ----- tracker: 4 rows of 7 checkboxes, ticks persist via localStorage -----
   const tracker = document.getElementById('tracker');
   for (let w = 1; w <= 4; w++) {
     const tr = document.createElement('tr');
@@ -319,7 +511,7 @@
   }
   const STORE = 'workout-log-ticks';
   const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
-  document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+  document.querySelectorAll('.tracker input[type="checkbox"]').forEach(box => {
     box.checked = !!saved[box.dataset.key];
     box.addEventListener('change', () => {
       saved[box.dataset.key] = box.checked;
