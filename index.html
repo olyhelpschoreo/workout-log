@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Workout Plan</title>
+<style>
+  :root {
+    --bg: #f2f4f8;
+    --card: #ffffff;
+    --ink: #1e2532;
+    --muted: #6b7486;
+    --blue: #4f7cff;
+    --blue-soft: #edf1ff;
+    --green: #2fb573;
+    --green-soft: #e9f7f0;
+    --amber: #f6a94a;
+    --amber-soft: #fdf3e4;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, #eef2fb 0%, #f6f4fa 100%);
+    color: var(--ink);
+    margin: 0;
+    padding: 48px 20px 64px;
+  }
+  .page { max-width: 860px; margin: 0 auto; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #4f7cff 0%, #6a5cff 100%);
+    color: #fff;
+    border-radius: 28px;
+    padding: 40px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 16px 40px rgba(79, 124, 255, .28);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 34px; font-weight: 800; letter-spacing: -.5px; }
+  .hero p { margin: 0; opacity: .9; font-size: 15px; }
+  .hero .pill {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(4px);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 34px;
+    margin-top: 26px;
+    box-shadow: 0 6px 24px rgba(30, 37, 50, .07);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card .hint { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 12px;
+    font-size: 17px;
+  }
+  .badge.blue { background: var(--blue-soft); }
+  .badge.green { background: var(--green-soft); }
+  .badge.amber { background: var(--amber-soft); }
+
+  /* ---------- exercise rows ---------- */
+  .move {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #f8fafd;
+    margin-bottom: 12px;
+  }
+  .move:last-child { margin-bottom: 0; }
+  .move .num {
+    flex: none;
+    width: 40px; height: 40px;
+    border-radius: 14px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .move .info { flex: 1; }
+  .move .name { font-weight: 700; font-size: 16px; margin: 0 0 3px; }
+  .move .cue { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .move .reps {
+    flex: none;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 8px 16px;
+    white-space: nowrap;
+  }
+
+  /* ---------- tracker ---------- */
+  .tracker { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+  .tracker th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    padding: 0 6px 2px;
+    text-align: center;
+  }
+  .tracker th:first-child { text-align: left; padding-left: 18px; }
+  .tracker td {
+    background: #f8fafd;
+    padding: 12px 6px;
+    text-align: center;
+  }
+  .tracker td:first-child {
+    text-align: left;
+    padding-left: 18px;
+    font-weight: 700;
+    font-size: 14.5px;
+    border-radius: 14px 0 0 14px;
+    white-space: nowrap;
+  }
+  .tracker td:last-child { border-radius: 0 14px 14px 0; }
+  .tracker input[type="checkbox"] {
+    appearance: none;
+    width: 26px; height: 26px;
+    border-radius: 9px;
+    border: 2px solid #d4dae6;
+    background: #fff;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    transition: all .15s ease;
+  }
+  .tracker input[type="checkbox"]:hover { border-color: var(--green); }
+  .tracker input[type="checkbox"]:checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .tracker input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 8px; top: 3px;
+    width: 6px; height: 12px;
+    border: solid #fff;
+    border-width: 0 3px 3px 0;
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  .goal {
+    margin: 18px 4px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .goal b { color: var(--green); }
+
+  /* ---------- rules ---------- */
+  .rule {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 4px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .rule + .rule { border-top: 1px solid #eef1f6; }
+  .rule .icon {
+    flex: none;
+    width: 30px; height: 30px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .rule b { font-weight: 700; }
+  .rule span.text { color: #3c4454; }
+
+  footer {
+    text-align: center;
+    margin-top: 34px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer .go {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 620px) {
+    .hero { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+    .card { padding: 24px 20px; }
+    .move { flex-wrap: wrap; }
+  }
+  @media print {
+    body { background: #fff; padding: 12px; }
+    .card, .hero { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div>
+      <h1>My Workout Plan</h1>
+      <p>No equipment needed &middot; 3 times a week &middot; about 20 minutes</p>
+    </div>
+    <div class="pill">💪 Bodyweight Circuit</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge blue">🔁</span> The Circuit</h2>
+    <p class="hint">Go through all 5 moves, rest 1–2 minutes, then repeat. Do 3 rounds total.</p>
+
+    <div class="move">
+      <div class="num">1</div>
+      <div class="info">
+        <p class="name">Push-ups</p>
+        <p class="cue">Body straight like a plank, chest almost touches the floor. Too hard? Put your hands on the couch.</p>
+      </div>
+      <div class="reps">10 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">2</div>
+      <div class="info">
+        <p class="name">Squats</p>
+        <p class="cue">Chest up, heels down, knees over toes. Sit back like there's a chair behind you.</p>
+      </div>
+      <div class="reps">15 reps</div>
+    </div>
+    <div class="move">
+      <div class="num">3</div>
+      <div class="info">
+        <p class="name">Lunges</p>
+        <p class="cue">Big step forward, back knee drops toward the floor. Stay tall — no wobbling.</p>
+      </div>
+      <div class="reps">10 per leg</div>
+    </div>
+    <div class="move">
+      <div class="num">4</div>
+      <div class="info">
+        <p class="name">Plank</p>
+        <p class="cue">Elbows under shoulders, squeeze your belly. No sagging hips!</p>
+      </div>
+      <div class="reps">30 sec</div>
+    </div>
+    <div class="move">
+      <div class="num">5</div>
+      <div class="info">
+        <p class="name">Jump Squats</p>
+        <p class="cue">Squat down, explode up. Land soft and quiet like a ninja.</p>
+      </div>
+      <div class="reps">10 reps</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge green">✅</span> Weekly Tracker</h2>
+    <p class="hint">Tick a box every day you finish the circuit. Your ticks save automatically.</p>
+    <table class="tracker" id="tracker">
+      <tr><th>Week</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th></tr>
+    </table>
+    <p class="goal">Goal: <b>3 ticks a week</b> — and never two days in a row.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge amber">⭐</span> Rules That Matter</h2>
+    <p class="hint">The stuff that actually makes you stronger.</p>
+    <div class="rule"><div class="icon">🎯</div><span class="text"><b>Form beats reps.</b> Five perfect slow push-ups beat fifteen sloppy ones.</span></div>
+    <div class="rule"><div class="icon">😴</div><span class="text"><b>Rest days count.</b> Muscles grow while you rest, not while you work.</span></div>
+    <div class="rule"><div class="icon">🚦</div><span class="text"><b>Soreness is OK, sharp pain is not.</b> Stop if something actually hurts.</span></div>
+    <div class="rule"><div class="icon">🐢</div><span class="text"><b>Too easy?</b> Add reps or go slower — 3 seconds down. Don't rush.</span></div>
+  </div>
+
+  <footer>
+    Sprinting, biking and sports count as training too. You'll feel the difference in 3–4 weeks.
+    <br><span class="go">LET'S GO 🚀</span>
+  </footer>
+
+</div>
+
+<script>
+  // build 4 tracker rows of 7 checkboxes; ticks persist via localStorage
+  const tracker = document.getElementById('tracker');
+  for (let w = 1; w <= 4; w++) {
+    const tr = document.createElement('tr');
+    let cells = '<td>Week ' + w + '</td>';
+    for (let d = 0; d < 7; d++) {
+      cells += '<td><input type="checkbox" data-key="w' + w + 'd' + d + '"></td>';
+    }
+    tr.innerHTML = cells;
+    tracker.appendChild(tr);
+  }
+  const STORE = 'workout-log-ticks';
+  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+  document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+    box.checked = !!saved[box.dataset.key];
+    box.addEventListener('change', () => {
+      saved[box.dataset.key] = box.checked;
+      localStorage.setItem(STORE, JSON.stringify(saved));
+    });
+  });
+</script>
+</body>
+</html>
