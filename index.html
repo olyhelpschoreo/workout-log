@@ -510,7 +510,8 @@
     tracker.appendChild(tr);
   }
   const STORE = 'workout-log-ticks';
-  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { saved = {}; }
   document.querySelectorAll('.tracker input[type="checkbox"]').forEach(box => {
     box.checked = !!saved[box.dataset.key];
     box.addEventListener('change', () => {
